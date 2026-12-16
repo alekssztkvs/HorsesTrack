@@ -17,12 +17,15 @@ class Track
         int horse_count;
         const float track_length;
         float elapsed_time;
+        int trackWinnerIdx;
     public:
         Track(float lenT, int nH);
         ~Track();
         void display_track();
         void run();
         float get_track_len() const;
+        int choose_horse() const;
+        int getWinnerIdx() const;
 };
 
 

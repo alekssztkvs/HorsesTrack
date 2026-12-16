@@ -18,7 +18,7 @@ float Track::get_track_len() const
 void Track::run()
 {
     bool winner = false;
-    int winner_idx = 0;
+    //int winner_idx = 0;
     int win_count = 0;
     float distance = 0.0f;
     float half_track = track_length / 2.0f;
@@ -76,7 +76,7 @@ void Track::run()
             if (!winner && horseCurrentDistance >= track_length)
             {
                 winner = true;
-                winner_idx = idx;
+                trackWinnerIdx = idx;
                 win_count++;
             }
         }
@@ -89,7 +89,7 @@ void Track::run()
 
     if (win_count == 1)
     {
-        std::cout << "Horse no." << hArray[winner_idx]->get_horsenum() << " wins!\n";
+        std::cout << "Horse no." << hArray[trackWinnerIdx]->get_horsenum() << " wins!\n";
     }
     else
     {
@@ -103,7 +103,8 @@ Track::Track(float lenT, int nH)
     : total_horses(nH),
       horse_count(0),
       track_length(lenT),
-      elapsed_time(0.0f)
+      elapsed_time(0.0f),
+      trackWinnerIdx(-1)
 {
     total_horses = (total_horses > maxHorses) ? maxHorses : total_horses;
     for (int j = 0; j < total_horses; j++)
@@ -132,6 +133,21 @@ Track::~Track()
     }
 }
 
+int Track::choose_horse() const
+{
+    int chosenHorse;
+    do
+    {
+    std::cout << "Choose a horse (0-" << horse_count-1 << "):";
+    std::cin >> chosenHorse;
+    } while (chosenHorse < 0 || chosenHorse > horse_count-1);
+    return chosenHorse;
+}
+
+int Track::getWinnerIdx() const
+{
+    return trackWinnerIdx;
+}
 void drawfence()
 {
     const int len = 100;
