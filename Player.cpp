@@ -16,16 +16,16 @@ std::srand(static_cast<unsigned int>(std::time(nullptr)));
     {
     std::cout << "Enter distance (1000 min - 10000 max):";
     std::cin >> length;
-    std::cout << "Enter horses(from 1 to 7):";
+    std::cout << "Enter horses(from 2 to 7):";
     std::cin >> total;
 
     if (length < 1000.0f || length > 10000.0f)
     {
         length = 1000.0f;
     }
-    if (total < 1)
+    if (total < 2)
     {
-        total = 1;
+        total = 2;
     }
     total = (total > horse_max) ? horse_max : total;
     theTrack = new Track(length, total);
