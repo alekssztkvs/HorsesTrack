@@ -1,5 +1,6 @@
 #include "Track.h"
 #include "Horse.h"
+#include "Safeinput.h"
 
 #include <algorithm>
 #include <chrono>
@@ -139,7 +140,7 @@ int Track::choose_horse() const
     do
     {
     std::cout << "Choose a horse (0-" << horse_count-1 << "):";
-    std::cin >> chosenHorse;
+    chosenHorse = SafeInput::safeIntInput();
     } while (chosenHorse < 0 || chosenHorse > horse_count-1);
     return chosenHorse;
 }

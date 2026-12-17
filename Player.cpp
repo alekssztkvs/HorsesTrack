@@ -1,9 +1,12 @@
 #include "Player.h"
 #include "Track.h"
+#include "Safeinput.h"
 
 #include <iostream>
+#include <limits>
 #include <ctime>
 
+const std::streamsize SafeInput::max = std::numeric_limits<std::streamsize>::max();
 
 void Player::run_horses()
 {
@@ -15,9 +18,9 @@ std::srand(static_cast<unsigned int>(std::time(nullptr)));
     while (bankAccount > 0)
     {
     std::cout << "Enter distance (1000 min - 10000 max):";
-    std::cin >> length;
+    length = SafeInput::safeFloatInput();
     std::cout << "Enter horses(from 2 to 7):";
-    std::cin >> total;
+    total = SafeInput::safeIntInput();
 
     if (length < 1000.0f || length > 10000.0f)
     {
@@ -52,7 +55,7 @@ float Player::make_a_bet()
     float bet;
     do {
         std::cout << "Your bank: $" << bankAccount << std::endl;
-        std::cout << "Make a bet: "; std::cin >> bet;
+        std::cout << "Make a bet: "; bet = SafeInput::safeFloatInput();
         if (bet >= bankAccount || bet <= 0)
         {
             std::cout << "Invalid amount\n";
