@@ -5,6 +5,7 @@
 float SafeInput::safeFloatInput()
 {
     float i;
+    std::cin.unsetf(std::ios::skipws);
     while (true)
     {
         std::cin >> i;
@@ -23,6 +24,7 @@ float SafeInput::safeFloatInput()
 int SafeInput::safeIntInput()
 {
     int i;
+    std::cin.unsetf(std::ios::skipws);
     while (true)
     {
         std::cin >> i;
