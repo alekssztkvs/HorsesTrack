@@ -41,6 +41,9 @@ std::srand(static_cast<unsigned int>(std::time(nullptr)));
     }
     delete theTrack;
     theTrack = nullptr;
+    if (finishGame())
+        break;
+
     }
 }
 
@@ -65,4 +68,12 @@ float Player::make_a_bet()
 
     bankAccount -= bet;
     return bet;
+}
+
+bool Player::finishGame()
+{
+    const int exit_code = 2;
+    std::cout << "Play one more game (1 - yes " << exit_code << " - no)? : ";
+    int ans = SafeInput::safeIntInput();
+    return ans == exit_code;
 }

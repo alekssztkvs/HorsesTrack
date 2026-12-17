@@ -15,6 +15,7 @@ class Player
         Player(float m): theTrack(nullptr), bankAccount(m) {}
         void run_horses();
         float make_a_bet();
+        bool finishGame();
         ~Player();
 
 };
